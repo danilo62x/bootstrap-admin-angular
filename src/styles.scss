@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+// ---- Bootstrap variable overrides (before the import) ----
+$primary: #465fff;
+$success: #12b76a;
+$danger:  #f04438;
+$warning: #f79009;
+$info:    #0ba5ec;
+$font-family-sans-serif: Outfit, ui-sans-serif, system-ui, sans-serif;
+$border-radius:    .5rem;
+$border-radius-lg: .75rem;
+$border-radius-xl: 1rem;
+$enable-shadows: false;
+
+@import "bootstrap/scss/bootstrap";
+
+// ===== Design tokens (verbatim from tailwind family) =====
+:root {
+  --color-brand-25:#f2f7ff; --color-brand-50:#ecf3ff; --color-brand-100:#dde9ff;
+  --color-brand-200:#c2d6ff; --color-brand-300:#9cb9ff; --color-brand-400:#7592ff;
+  --color-brand-500:#465fff; --color-brand-600:#3641f5; --color-brand-700:#2a31d8;
+  --color-brand-800:#252dae; --color-brand-900:#262e89; --color-brand-950:#161950;
+  --color-success-500:#12b76a; --color-warning-500:#f79009; --color-error-500:#f04438;
+  --color-blue-light-500:#0ba5ec;
+
+  --tx-sidebar-bg:#fff; --tx-sidebar-text:#475467; --tx-sidebar-text-active:#465fff;
+  --tx-sidebar-active-bg:#ecf3ff; --tx-sidebar-border:#e4e7ec;
+  --tx-body-bg:#f9fafb; --tx-card-bg:#fff; --tx-header-bg:#fff;
+  --tx-border:#e4e7ec; --tx-border-subtle:#f2f4f7;
+  --tx-text:#344054; --tx-text-heading:#101828; --tx-text-muted:#667085;
+
+  --shadow-theme-sm:0 1px 3px 0 rgba(16,24,40,.1),0 1px 2px 0 rgba(16,24,40,.06);
+  --shadow-theme-md:0 4px 8px -2px rgba(16,24,40,.1),0 2px 4px -2px rgba(16,24,40,.06);
+  --shadow-theme-lg:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03);
+}
+:root.dark {
+  --tx-sidebar-bg:#1a2231; --tx-sidebar-text:#98a2b3; --tx-sidebar-text-active:#fff;
+  --tx-sidebar-active-bg:rgba(70,95,255,.15); --tx-sidebar-border:#1f2937;
+  --tx-body-bg:#101828; --tx-card-bg:#1a2231; --tx-header-bg:#1a2231;
+  --tx-border:#1f2937; --tx-border-subtle:#1d2939;
+  --tx-text:#d0d5dd; --tx-text-heading:#f9fafb; --tx-text-muted:#98a2b3;
+}
+
+html, body, #app { min-height:100%; margin:0; font-family:var(--font-family-sans-serif); }
+body { background:var(--tx-body-bg); color:var(--tx-text); -webkit-font-smoothing:antialiased; }
+
+// ===== Theme-aware surface utilities (verbatim) =====
+.surface-card   { background:var(--tx-card-bg);   border-color:var(--tx-border); }
+.surface-header { background:var(--tx-header-bg);  border-color:var(--tx-border); }
+.surface-sidebar{ background:var(--tx-sidebar-bg); border-color:var(--tx-sidebar-border); }
+.text-heading { color:var(--tx-text-heading) !important; }
+.text-body    { color:var(--tx-text) !important; }
+.text-muted-tx{ color:var(--tx-text-muted) !important; }
+.border-themed{ border-color:var(--tx-border) !important; }
+.shadow-theme-sm{ box-shadow:var(--shadow-theme-sm); }
+.shadow-theme-md{ box-shadow:var(--shadow-theme-md); }
+.shadow-theme-lg{ box-shadow:var(--shadow-theme-lg); }
+
+.is-sidebar-inactive{ color:var(--tx-sidebar-text); }
+.is-sidebar-inactive:hover{ background:var(--tx-sidebar-active-bg); color:var(--tx-sidebar-text-active); }
+.is-sidebar-active{ background:var(--tx-sidebar-active-bg); color:var(--tx-sidebar-text-active); }
+
+// brand color helpers (Bootstrap has no brand-* scale)
+.text-brand{ color:var(--color-brand-500) !important; }
+.bg-brand{ background:var(--color-brand-500) !important; }
+.bg-brand-subtle{ background:var(--color-brand-50) !important; }
+.btn-brand{ --bs-btn-bg:var(--color-brand-500); --bs-btn-border-color:var(--color-brand-500);
+  --bs-btn-color:#fff; --bs-btn-hover-bg:var(--color-brand-600); --bs-btn-hover-border-color:var(--color-brand-600);
+  --bs-btn-hover-color:#fff; --bs-btn-active-bg:var(--color-brand-700); }
+
+// title size helpers (mirror tailwind --text-title-* / --text-theme-*)
+.text-title-2xl{ font-size:72px; line-height:90px; }
+.text-title-xl{ font-size:60px; line-height:72px; }
+.text-title-lg{ font-size:48px; line-height:60px; }
+.text-title-md{ font-size:36px; line-height:44px; }
+.text-title-sm{ font-size:30px; line-height:38px; }
+.text-theme-xl{ font-size:20px; line-height:30px; }
+@media (min-width:640px){ .text-sm-title-md{ font-size:36px; line-height:44px; } }
+@media (min-width:768px){ .text-md-title-md{ font-size:36px; line-height:44px; } .text-md-title-lg{ font-size:48px; line-height:60px; } }
+@media (min-width:992px){ .text-lg-title-lg{ font-size:48px; line-height:60px; } }
+
+// responsive width helper (BS5 lacks w-sm-auto)
+@media (min-width:576px){ .w-sm-auto{ width:auto !important; } }
+
+// modal max-width helpers (mirror tailwind max-w-* on modal dialogs)
+.modal-sm-w{ max-width:24rem; } .modal-md-w{ max-width:28rem; }
+.modal-lg-w{ max-width:42rem; } .modal-xl-w{ max-width:56rem; }
+
+.focus-ring:focus{ outline:none; box-shadow:0 0 0 4px rgba(70,95,255,.12); }
+.no-scrollbar::-webkit-scrollbar{ display:none; }
+.no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+::-webkit-scrollbar{ width:8px; height:8px; }
+::-webkit-scrollbar-thumb{ background:#d0d5dd; border-radius:6px; }
+.dark ::-webkit-scrollbar-thumb{ background:#344054; }
+::selection{ background:var(--color-brand-500); color:#fff; }
+input[type=range]{ accent-color:var(--color-brand-500); }
+
+/* sidebar nav: sem marcadores de lista */
+.surface-sidebar ul, .surface-sidebar ol { list-style: none; margin: 0; padding-left: 0; }
