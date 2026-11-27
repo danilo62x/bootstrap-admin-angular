@@ -6,8 +6,6 @@
 
 Bootstrap Admin / Angular is the Angular implementation of the Bootstrap admin layout: 5 sibling templates share the same 25 screens and the same visual identity, one per stack. This one is built with Angular 19 standalone components, styled with Bootstrap 5.3 compiled from Sass. Authentication and data are mocked, so the whole application runs without a backend. It ships with a light and a dark theme, three languages and an installable PWA setup.
 
-Live preview: https://template.dev.br/preview/bootstrap-admin-angular/
-
 ## Pages included
 
 25 standalone components in `src/app/pages/`:
@@ -110,11 +108,7 @@ This repository is one of 5 implementations of the same Bootstrap admin layout. 
 - Laravel 11 + Blade: https://github.com/danilo62x/bootstrap-admin-laravel
 - Static HTML: https://github.com/danilo62x/bootstrap-admin-html
 
-The full catalog of free and paid templates is at https://template.dev.br
-
-## Support this project
-
-This template is free and MIT licensed. If it saves you time, you can support the work with a donation at https://template.dev.br/doar?template=bootstrap-admin-angular
+More free templates (admin dashboards, vertical systems and Flutter apps): https://github.com/danilo62x?tab=repositories
 
 ## License
 
